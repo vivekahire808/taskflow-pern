@@ -91,16 +91,11 @@ check(
     'tasks_title_not_empty',
     sql`length(TRIM(BOTH FROM title)) > 0`
 ),
+index('idx_tasks_user_id').on(table.userId),
 
-        index('idx_tasks_user_id').using(
-            'btree',
-            table.userId.asc().nullsLast().op('int4_ops')
-        ),
-
-        index('idx_tasks_user_created').using(
-            'btree',
-            table.userId.asc().nullsLast().op('int4_ops'),
-            table.createdAt.desc().nullsFirst().op('int4_ops')
-        )
+index('idx_tasks_user_created').on(
+    table.userId,
+    table.createdAt.desc()
+)
     ]
 );
