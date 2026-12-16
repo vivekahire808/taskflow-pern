@@ -1,11 +1,7 @@
 
 services:
   api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-
-    image: taskflow-backend:1.0
+    image: vivekahire808777/taskflow-backend:latest
 
     container_name: taskflow-api
 

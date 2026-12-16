@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+
+    /* Custom Nordic Botanical Utility Tokens */
+    --color-canvas: var(--bg-canvas);
+    --color-rail: var(--bg-rail);
+    --color-surface: var(--bg-surface);
+    --color-surface-hover: var(--bg-hover);
+    --color-border-subtle: var(--border-subtle);
+    --color-border-strong: var(--border-strong);
+    --color-ink-primary: var(--text-primary);
+    --color-ink-secondary: var(--text-secondary);
+    --color-ink-muted: var(--text-muted);
+    --color-pine: var(--accent-pine);
+    --color-pine-hover: var(--accent-pine-hover);
+    --color-pine-tint: var(--accent-pine-tint);
+    --color-status-pending: var(--status-pending);
+    --color-status-progress: var(--status-progress);
+    --color-status-done: var(--status-done);
+
+    /* Shadcn Semantic Tokens */
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    /* Border Radius Scale */
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Nordic Botanical & Slate Light Theme */
+:root {
+    --radius: 0.5rem;
+
+    /* Raw Palette Tokens */
+    --bg-canvas: #ECEAE4;          /* Soft Stone Mist (60% outer background) */
+    --bg-rail: #F5F4F0;            /* Warm Alabaster (sidebar / secondary surface) */
+    --bg-surface: #FFFFFF;         /* Crisp White (main workbench & cards) */
+    --bg-hover: #F8F7F4;           /* Subtle row hover state */
+
+    --border-subtle: #E5E2DA;      /* Row dividers */
+    --border-strong: #D8D5CD;      /* Frame & container borders */
+
+    --text-primary: #18181B;       /* Deep Charcoal Ink */
+    --text-secondary: #52525B;     /* Muted Slate */
+    --text-muted: #8E8D86;         /* Warm Stone Gray (IDs, timestamps) */
+
+    --accent-pine: #1B4332;        /* Deep Botanical Pine (Primary CTA & brand) */
+    --accent-pine-hover: #143326;
+    --accent-pine-tint: #E8F0EC;   /* Active sidebar item background */
+
+    --status-pending: #B45309;     /* Warm Ochre */
+    --status-progress: #1E40AF;    /* Slate Blue */
+    --status-done: #1B4332;        /* Botanical Pine */
+
+    /* Mapped Shadcn / Tailwind Tokens */
+    --background: var(--bg-canvas);
+    --foreground: var(--text-primary);
+
+    --card: var(--bg-surface);
+    --card-foreground: var(--text-primary);
+
+    --popover: var(--bg-surface);
+    --popover-foreground: var(--text-primary);
+
+    --primary: var(--accent-pine);
+    --primary-foreground: #FFFFFF;
+
+    --secondary: var(--bg-rail);
+    --secondary-foreground: var(--text-primary);
+
+    --muted: var(--bg-rail);
+    --muted-foreground: var(--text-secondary);
+
+    --accent: var(--accent-pine-tint);
+    --accent-foreground: var(--accent-pine);
+
+    --destructive: #B91C1C;
+
+    --border: var(--border-strong);
+    --input: var(--border-strong);
+    --ring: var(--accent-pine);
+
+    --chart-1: #1B4332;
+    --chart-2: #B45309;
+    --chart-3: #1E40AF;
+    --chart-4: #52525B;
+    --chart-5: #8E8D86;
+
+    --sidebar: var(--bg-rail);
+    --sidebar-foreground: var(--text-primary);
+    --sidebar-primary: var(--accent-pine);
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: var(--accent-pine-tint);
+    --sidebar-accent-foreground: var(--accent-pine);
+    --sidebar-border: var(--border-strong);
+    --sidebar-ring: var(--accent-pine);
+}
+
+/* Architectural Monochrome Dark Theme */
+.dark {
+    --bg-canvas: #09090B;
+    --bg-rail: #121215;
+    --bg-surface: #18181B;
+    --bg-hover: #202024;
+
+    --border-subtle: #27272A;
+    --border-strong: #3F3F46;
+
+    --text-primary: #FAFAFA;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+
+    --accent-pine: #34D399;
+    --accent-pine-hover: #10B981;
+    --accent-pine-tint: rgba(52, 211, 153, 0.12);
+
+    --status-pending: #FBBF24;
+    --status-progress: #60A5FA;
+    --status-done: #34D399;
+
+    --background: #09090B;
+    --foreground: #FAFAFA;
+
+    --card: #18181B;
+    --card-foreground: #FAFAFA;
+
+    --popover: #18181B;
+    --popover-foreground: #FAFAFA;
+
+    --primary: #FAFAFA;
+    --primary-foreground: #18181B;
+
+    --secondary: #27272A;
+    --secondary-foreground: #FAFAFA;
+
+    --muted: #27272A;
+    --muted-foreground: #A1A1AA;
+
+    --accent: #27272A;
+    --accent-foreground: #FAFAFA;
+
+    --destructive: #EF4444;
+
+    --border: #27272A;
+    --input: #27272A;
+    --ring: #71717A;
+
+    --chart-1: #FAFAFA;
+    --chart-2: #A1A1AA;
+    --chart-3: #71717A;
+    --chart-4: #52525B;
+    --chart-5: #D4D4D8;
+
+    --sidebar: #18181B;
+    --sidebar-foreground: #FAFAFA;
+    --sidebar-primary: #FAFAFA;
+    --sidebar-primary-foreground: #18181B;
+    --sidebar-accent: #27272A;
+    --sidebar-accent-foreground: #FAFAFA;
+    --sidebar-border: #27272A;
+    --sidebar-ring: #71717A;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased;
+    }
+
+    html {
+        @apply font-sans;
+    }
+
+    h1, h2, h3, h4 {
+        letter-spacing: -0.025em;
+    }
+}
+
+@layer utilities {
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+}
